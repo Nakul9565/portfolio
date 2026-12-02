@@ -5,6 +5,7 @@ import {
   LuArrowLeft,
   LuCheck,
   LuCopy,
+  LuExternalLink,
   LuMail,
   LuMapPin,
   LuSend,
@@ -68,13 +69,16 @@ export default function Contact() {
     message: '',
   });
   const [copied, setCopied] = useState(false);
+  const [draftCopied, setDraftCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const copyTimeoutRef = useRef(null);
+  const draftTimeoutRef = useRef(null);
 
   useEffect(() => {
     document.title = `Contact — ${profile.name}`;
     return () => {
       if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+      if (draftTimeoutRef.current) clearTimeout(draftTimeoutRef.current);
     };
   }, []);
 
@@ -96,21 +100,45 @@ export default function Contact() {
     if (submitted) setSubmitted(false);
   };
 
+  const trimmedName = formData.name.trim();
+  const trimmedEmail = formData.email.trim();
+  const trimmedMessage = formData.message.trim();
+
+  const subjectText = trimmedName
+    ? `Portfolio Inquiry from ${trimmedName}`
+    : 'Portfolio Inquiry';
+  const bodyText =
+    trimmedName || trimmedEmail || trimmedMessage
+      ? `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
+      : '';
+
+  const gmailDirectUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    profile.email
+  )}`;
+  const gmailDraftUrl = `${gmailDirectUrl}&su=${encodeURIComponent(
+    subjectText
+  )}&body=${encodeURIComponent(bodyText)}`;
+
+  const handleCopyDraft = async () => {
+    const draft = `To: ${profile.email}\nSubject: ${subjectText}\n\n${bodyText}`;
+    try {
+      await navigator.clipboard.writeText(draft);
+      setDraftCopied(true);
+      if (draftTimeoutRef.current) clearTimeout(draftTimeoutRef.current);
+      draftTimeoutRef.current = setTimeout(() => setDraftCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
-    const trimmedName = formData.name.trim();
-    const trimmedEmail = formData.email.trim();
-    const trimmedMessage = formData.message.trim();
-
     if (!trimmedName || !trimmedEmail || !trimmedMessage) return;
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
-    const body = encodeURIComponent(
-      `Name: ${trimmedName}\nEmail: ${trimmedEmail}\n\n${trimmedMessage}`
-    );
-
     setSubmitted(true);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+      subjectText
+    )}&body=${encodeURIComponent(bodyText)}`;
   };
 
   const otherSocials = socials.filter((item) => item.name !== 'Email');
@@ -188,6 +216,17 @@ export default function Contact() {
                   {profile.location}
                 </span>
               )}
+
+              <a
+                href={gmailDirectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Compose email in Gmail"
+                className="theme-transition inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              >
+                <span>Gmail</span>
+                <LuExternalLink className="h-3 w-3" aria-hidden="true" />
+              </a>
 
               <button
                 type="button"
@@ -274,25 +313,9 @@ export default function Contact() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <AnimatePresence mode="wait">
-                {submitted ? (
-                  <motion.p
-                    key="submitted-note"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    role="status"
-                    aria-live="polite"
-                    className="font-mono text-xs text-[var(--accent)]"
-                  >
-                    Opening your mail client with the draft...
-                  </motion.p>
-                ) : (
-                  <p className="font-mono text-[11px] text-[var(--text-secondary)]">
-                    Usually responds within 24 hours.
-                  </p>
-                )}
-              </AnimatePresence>
+              <p className="font-mono text-[11px] text-[var(--text-secondary)]">
+                Usually responds within 24 hours.
+              </p>
 
               <motion.button
                 type="submit"
@@ -305,6 +328,52 @@ export default function Contact() {
                 <LuSend className="h-3.5 w-3.5" aria-hidden="true" />
               </motion.button>
             </div>
+
+            <AnimatePresence>
+              {submitted && (
+                <motion.div
+                  key="submitted-fallback"
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  role="status"
+                  aria-live="polite"
+                  className="theme-transition flex flex-wrap items-center justify-between gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--bg)]/60 px-3.5 py-2.5"
+                >
+                  <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                    No default mail app? Open directly in Gmail or copy the draft:
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={gmailDraftUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="theme-transition inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    >
+                      <span>Open in Gmail</span>
+                      <LuExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyDraft}
+                      className="theme-transition inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    >
+                      {draftCopied ? (
+                        <>
+                          <LuCheck className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                          <span className="text-[var(--text-primary)]">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <LuCopy className="h-3 w-3" aria-hidden="true" />
+                          <span>Copy draft</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </form>
         </motion.div>
 

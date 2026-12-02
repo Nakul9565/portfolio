@@ -15,6 +15,7 @@
   --header-bg: rgba(232, 223, 208, 0.78);
   --blob-color: rgba(181, 101, 29, 0.1);
   --shadow-soft: 0 10px 30px -12px rgba(43, 38, 32, 0.15);
+  --input-autofill: #ECE3D5;
   --grain-opacity: 0.045;
   color-scheme: light;
 }
@@ -33,6 +34,7 @@
   --header-bg: rgba(28, 24, 20, 0.78);
   --blob-color: rgba(217, 145, 90, 0.09);
   --shadow-soft: 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+  --input-autofill: #201C17;
   --grain-opacity: 0.035;
   color-scheme: dark;
 }
@@ -81,6 +83,24 @@
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--text-primary);
+    caret-color: var(--text-primary);
+    -webkit-box-shadow:
+      var(--tw-ring-shadow, 0 0 #0000),
+      0 0 0 1000px var(--input-autofill) inset;
+    box-shadow:
+      var(--tw-ring-shadow, 0 0 #0000),
+      0 0 0 1000px var(--input-autofill) inset;
+    transition: background-color 9999s ease-in-out 0s;
   }
 }
 
