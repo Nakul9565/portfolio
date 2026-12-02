@@ -5,6 +5,7 @@ import { Header } from './components/Header';
 import { CursorGlow } from './components/CursorGlow';
 import { PageTransition } from './components/PageTransition';
 import { useTheme } from './hooks/useTheme';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import Home from './pages/Home';
 import { routeLoaders } from './pages/routeLoaders';
 
@@ -26,6 +27,7 @@ function RouteFallback() {
 
 function AnimatedRoutes() {
   const location = useLocation();
+  useSmoothScroll(location.pathname);
 
   return (
     <AnimatePresence mode="wait" initial={false}>

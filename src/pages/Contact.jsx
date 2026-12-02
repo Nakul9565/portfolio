@@ -146,7 +146,7 @@ export default function Contact() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-12"
+      className="flex flex-1 flex-col items-center justify-center px-5 py-6 sm:px-8 sm:py-8"
     >
       <motion.div
         variants={containerVariants}
@@ -188,7 +188,7 @@ export default function Contact() {
         {/* Direct Email & Contact Card */}
         <motion.div
           variants={fadeUpVariants}
-          className="theme-transition mt-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] sm:p-7"
+          className="theme-transition mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] sm:p-6"
         >
           {/* Direct Email Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
@@ -303,8 +303,9 @@ export default function Contact() {
               <textarea
                 id="contact-message"
                 name="message"
-                rows={4}
+                rows={3}
                 required
+                data-lenis-prevent
                 placeholder="Tell me a bit about what you're building or looking for..."
                 value={formData.message}
                 onChange={handleChange}
@@ -380,7 +381,7 @@ export default function Contact() {
         {/* Profiles & Back Navigation */}
         <motion.div
           variants={fadeUpVariants}
-          className="mt-8 flex flex-col items-center gap-6"
+          className="mt-6 flex flex-col items-center gap-5"
         >
           <SocialLinks
             items={otherSocials}

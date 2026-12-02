@@ -57,7 +57,10 @@
     font-family: var(--font-sans);
     background-color: var(--bg);
     color: var(--text-primary);
-    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -69,8 +72,29 @@
     min-height: 100dvh;
     background-color: var(--bg);
     color: var(--text-primary);
+    overscroll-behavior-y: none;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     transition: background-color 300ms ease, color 300ms ease;
     overflow-x: hidden;
+  }
+
+  textarea,
+  aside {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  textarea::-webkit-scrollbar,
+  aside::-webkit-scrollbar {
+    display: none;
   }
 
   ::selection {
@@ -144,6 +168,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  textarea,
+  aside {
+    scroll-behavior: auto !important;
+  }
+
   html,
   body,
   .theme-transition {

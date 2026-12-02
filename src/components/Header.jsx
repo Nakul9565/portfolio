@@ -119,6 +119,7 @@ export function Header({ theme, onToggleTheme }) {
             <motion.aside
               id="mobile-nav-drawer"
               key="drawer-panel"
+              data-lenis-prevent
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
