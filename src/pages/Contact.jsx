@@ -146,7 +146,7 @@ export default function Contact() {
   return (
     <section
       aria-labelledby="contact-heading"
-      className="flex flex-1 flex-col items-center justify-center px-5 py-6 sm:px-8 sm:py-8"
+      className="flex flex-1 flex-col items-center justify-center px-4 py-5 sm:px-8 sm:py-8"
     >
       <motion.div
         variants={containerVariants}
@@ -167,19 +167,19 @@ export default function Contact() {
               }
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <span className="font-mono text-[11px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
+            <span className="font-mono text-[10px] tracking-[0.16em] text-[var(--text-secondary)] uppercase sm:text-[11px]">
               {profile.availability}
             </span>
           </div>
 
           <h1
             id="contact-heading"
-            className="mt-4 font-serif text-5xl tracking-tight text-[var(--text-primary)] sm:text-6xl"
+            className="mt-3.5 font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:mt-4 sm:text-6xl"
           >
             Get in touch
           </h1>
 
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed font-light text-[var(--text-secondary)] sm:text-base">
+          <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed font-light text-[var(--text-secondary)] sm:mt-3 sm:text-base">
             Have a backend role, system architecture challenge, or collaboration
             in mind? Drop a note below or reach out directly.
           </p>
@@ -188,64 +188,66 @@ export default function Contact() {
         {/* Direct Email & Contact Card */}
         <motion.div
           variants={fadeUpVariants}
-          className="theme-transition mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] sm:p-6"
+          className="theme-transition mt-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--shadow-soft)] sm:mt-6 sm:p-6"
         >
           {/* Direct Email Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)]/70 text-[var(--accent)]">
+          <div className="flex flex-col gap-3 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)]/70 text-[var(--accent)]">
                 <LuMail className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
-              <div className="text-left">
+              <div className="min-w-0 text-left">
                 <p className="font-mono text-[10px] tracking-[0.16em] text-[var(--text-secondary)] uppercase">
                   Direct Email
                 </p>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="font-mono text-xs text-[var(--text-primary)] transition-colors duration-200 hover:text-[var(--accent)] sm:text-sm"
+                  className="block truncate font-mono text-xs text-[var(--text-primary)] transition-colors duration-200 hover:text-[var(--accent)] sm:text-sm"
                 >
                   {profile.email}
                 </a>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:shrink-0 sm:justify-end">
               {profile.location && (
-                <span className="hidden items-center gap-1 font-mono text-[11px] text-[var(--text-secondary)] sm:inline-flex">
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--text-secondary)]">
                   <LuMapPin className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
                   {profile.location}
                 </span>
               )}
 
-              <a
-                href={gmailDirectUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Compose email in Gmail"
-                className="theme-transition inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-              >
-                <span>Gmail</span>
-                <LuExternalLink className="h-3 w-3" aria-hidden="true" />
-              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href={gmailDirectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Compose email in Gmail"
+                  className="theme-transition inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  <span>Gmail</span>
+                  <LuExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                aria-label="Copy email address"
-                className="theme-transition inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-              >
-                {copied ? (
-                  <>
-                    <LuCheck className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-                    <span className="text-[var(--text-primary)]">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <LuCopy className="h-3 w-3" aria-hidden="true" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="theme-transition inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg)]/70 px-3 py-1.5 font-mono text-[11px] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  {copied ? (
+                    <>
+                      <LuCheck className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+                      <span className="text-[var(--text-primary)]">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <LuCopy className="h-3 w-3" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -313,7 +315,7 @@ export default function Contact() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-col-reverse items-center gap-3 pt-1 sm:flex-row sm:justify-between">
               <p className="font-mono text-[11px] text-[var(--text-secondary)]">
                 Usually responds within 24 hours.
               </p>
@@ -323,7 +325,7 @@ export default function Contact() {
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.16 }}
-                className="theme-transition inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--text-primary)] px-5 py-2 text-sm font-medium text-[var(--bg)] shadow-xs hover:bg-[var(--accent)] hover:text-[#FDF8F2] dark:hover:text-[#1C1814]"
+                className="theme-transition inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[var(--text-primary)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] shadow-xs hover:bg-[var(--accent)] hover:text-[#FDF8F2] sm:w-auto sm:py-2 dark:hover:text-[#1C1814]"
               >
                 <span>Send message</span>
                 <LuSend className="h-3.5 w-3.5" aria-hidden="true" />

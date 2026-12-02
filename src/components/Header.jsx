@@ -37,7 +37,7 @@ export function Header({ theme, onToggleTheme }) {
 
   return (
     <header className="theme-transition sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:h-16 sm:px-8">
         <Link
           to="/"
           aria-label={`${profile.name} — Home`}
@@ -107,12 +107,13 @@ export function Header({ theme, onToggleTheme }) {
           <>
             <motion.div
               key="drawer-backdrop"
+              data-lenis-prevent
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 top-16 z-40 bg-black/25 backdrop-blur-[2px] md:hidden"
+              className="fixed inset-0 top-14 z-40 bg-black/25 backdrop-blur-[2px] sm:top-16 md:hidden"
               aria-hidden="true"
             />
 
@@ -125,7 +126,7 @@ export function Header({ theme, onToggleTheme }) {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36 }}
               aria-label="Mobile navigation"
-              className="theme-transition fixed top-16 right-0 z-50 flex h-[calc(100dvh-4rem)] w-72 max-w-[82vw] flex-col justify-between border-l border-[var(--border)] bg-[var(--surface)] px-7 py-8 shadow-xl md:hidden"
+              className="theme-transition fixed top-14 right-0 z-50 flex h-[calc(100dvh-3.5rem)] w-72 max-w-[82vw] flex-col justify-between overflow-y-auto overscroll-contain border-l border-[var(--border)] bg-[var(--surface)] px-6 py-6 shadow-xl sm:top-16 sm:h-[calc(100dvh-4rem)] sm:px-7 sm:py-8 md:hidden"
             >
               <nav className="flex flex-col gap-2">
                 {navLinks.map((link) => {

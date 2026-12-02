@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/profile';
 import { techStack } from '../data/techStack';
 import { socials } from '../data/socials';
 import { TechBadge } from '../components/TechBadge';
 import { SocialLinks } from '../components/SocialLinks';
+import { RoleTypewriter } from '../components/RoleTypewriter';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const containerVariants = {
@@ -77,63 +78,16 @@ const socialItemVariants = {
   },
 };
 
-function useCyclingTypewriter(phrases, prefersReduced) {
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [charCount, setCharCount] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const currentPhrase = phrases[phraseIndex] ?? '';
-
-  useEffect(() => {
-    if (prefersReduced || phrases.length === 0) {
-      return undefined;
-    }
-
-    let timeoutId;
-
-    if (!isDeleting && charCount < currentPhrase.length) {
-      timeoutId = setTimeout(() => {
-        setCharCount((prev) => prev + 1);
-      }, 52);
-    } else if (!isDeleting && charCount === currentPhrase.length) {
-      timeoutId = setTimeout(() => {
-        setIsDeleting(true);
-      }, 1850);
-    } else if (isDeleting && charCount > 0) {
-      timeoutId = setTimeout(() => {
-        setCharCount((prev) => prev - 1);
-      }, 30);
-    } else if (isDeleting && charCount === 0) {
-      timeoutId = setTimeout(() => {
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-      }, 280);
-    }
-
-    return () => clearTimeout(timeoutId);
-  }, [charCount, currentPhrase.length, isDeleting, phrases.length, prefersReduced]);
-
-  if (prefersReduced) {
-    return { text: phrases[0] ?? '', isPaused: false };
-  }
-
-  return {
-    text: currentPhrase.slice(0, charCount),
-    isPaused: !isDeleting && charCount === currentPhrase.length,
-  };
-}
-
 export default function Home() {
   const prefersReduced = useReducedMotion();
   const roles = profile.roles?.length ? profile.roles : [profile.role];
-  const { text: typedRole, isPaused } = useCyclingTypewriter(roles, prefersReduced);
 
   useEffect(() => {
     document.title = `${profile.name} — ${profile.role}`;
   }, []);
 
   return (
-    <div className="flex flex-1 flex-col items-center px-5 py-6 sm:px-8">
+    <div className="flex flex-1 flex-col items-center px-4 py-4 sm:px-8 sm:py-6">
       <div className="flex-1" aria-hidden="true" />
 
       <motion.section
@@ -148,32 +102,16 @@ export default function Home() {
           <motion.h1
             id="hero-name"
             variants={fadeUpVariants}
-            className="font-serif text-5xl tracking-tight text-[var(--text-primary)] sm:text-7xl md:text-[4.75rem] md:leading-[1.02]"
+            className="font-serif text-[2.75rem] leading-[1.04] tracking-tight text-[var(--text-primary)] sm:text-7xl md:text-[4.75rem] md:leading-[1.02]"
           >
             {profile.name}
           </motion.h1>
 
-          <motion.p
+          <RoleTypewriter
+            roles={roles}
+            prefersReduced={prefersReduced}
             variants={fadeUpVariants}
-            aria-label={roles[0]}
-            className="mt-2 font-mono text-xs leading-5 tracking-wider text-[var(--accent)] sm:text-sm sm:leading-5"
-          >
-            <span aria-hidden="true">
-              {'\u200B'}
-              {typedRole}
-              {!prefersReduced && (
-                <motion.span
-                  animate={{ opacity: isPaused ? [1, 0, 1] : 1 }}
-                  transition={
-                    isPaused
-                      ? { duration: 0.9, repeat: Infinity, ease: 'easeInOut' }
-                      : { duration: 0.1 }
-                  }
-                  className="ml-0.5 inline-block h-[1.05em] w-[1.5px] translate-y-[2px] bg-[var(--accent)] align-baseline"
-                />
-              )}
-            </span>
-          </motion.p>
+          />
         </div>
 
         {/* Cluster 2: Bio */}
@@ -192,7 +130,7 @@ export default function Home() {
         <motion.ul
           variants={badgeContainerVariants}
           aria-label="Core technologies"
-          className="mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+          className="mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-1.5 sm:gap-2.5"
         >
           {techStack.map((tech) => (
             <TechBadge
