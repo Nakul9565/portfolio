@@ -9,7 +9,7 @@ export const profile = {
   ],
   intro: [
     "I'm Nakul — a backend-focused developer passionate about designing reliable APIs, clean data models, and low-latency systems from first principles.",
-    'Currently studying AI, Go, and system design while building scalable services, auth pipelines, and practical tools meant for production.',
+    'Currently building and learning around AI, Go, and system design while building scalable services, auth pipelines, and practical tools meant for production.',
   ],
   email: 'nakulgupta0152@gmail.com',
   location: 'India',
