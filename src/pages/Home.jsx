@@ -37,7 +37,7 @@ const badgeContainerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.04,
-      delayChildren: 0.28,
+      delayChildren: 0.42,
     },
   },
 };
@@ -61,7 +61,7 @@ const socialContainerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.05,
-      delayChildren: 0.48,
+      delayChildren: 0.26,
     },
   },
 };
@@ -126,7 +126,15 @@ export default function Home() {
           </motion.div>
         )}
 
-        {/* Cluster 3: Tech Stack & Links */}
+        {/* Cluster 3: Links & Tech Stack */}
+        <div className="mt-7">
+          <SocialLinks
+            items={socials}
+            containerVariants={socialContainerVariants}
+            itemVariants={socialItemVariants}
+          />
+        </div>
+
         <motion.ul
           variants={badgeContainerVariants}
           aria-label="Core technologies"
@@ -141,14 +149,6 @@ export default function Home() {
             />
           ))}
         </motion.ul>
-
-        <div className="mt-6">
-          <SocialLinks
-            items={socials}
-            containerVariants={socialContainerVariants}
-            itemVariants={socialItemVariants}
-          />
-        </div>
       </motion.section>
 
       <div className="flex flex-1 items-end justify-center pt-6">
