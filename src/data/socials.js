@@ -3,7 +3,7 @@ import {
   SiLeetcode,
   SiCodeforces,
 } from 'react-icons/si';
-import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
+import { FaLinkedinIn } from 'react-icons/fa6';
 import { LuMail } from 'react-icons/lu';
 import { profile } from './profile';
 
@@ -34,12 +34,6 @@ export const socials = [
     name: 'LinkedIn',
     href: 'https://www.linkedin.com/in/nakulgupta0152/',
     icon: FaLinkedinIn,
-    external: true,
-  },
-  {
-    name: 'X',
-    href: 'https://x.com/naks9565',
-    icon: FaXTwitter,
     external: true,
   },
   {
