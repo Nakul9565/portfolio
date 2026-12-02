@@ -25,15 +25,15 @@ export const socials = [
     external: true,
   },
   {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/nakulgupta0152/',
-    icon: FaLinkedinIn,
-    external: true,
-  },
-  {
     name: 'Codeforces',
     href: 'https://codeforces.com/profile/nakuL',
     icon: SiCodeforces,
+    external: true,
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/nakulgupta0152/',
+    icon: FaLinkedinIn,
     external: true,
   },
   {
