@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { Header } from './components/Header';
 import { CursorGlow } from './components/CursorGlow';
 import { PageTransition } from './components/PageTransition';
@@ -63,6 +64,7 @@ export default function App() {
             <AnimatedRoutes />
           </main>
         </div>
+        <Analytics />
       </BrowserRouter>
     </MotionConfig>
   );
