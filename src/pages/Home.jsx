@@ -12,8 +12,8 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.11,
-      delayChildren: 0.05,
+      staggerChildren: 0.1,
+      delayChildren: 0.04,
     },
   },
 };
@@ -24,7 +24,7 @@ const fadeUpVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.48,
       ease: [0.22, 1, 0.36, 1],
     },
   },
@@ -35,8 +35,8 @@ const badgeContainerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.045,
-      delayChildren: 0.25,
+      staggerChildren: 0.04,
+      delayChildren: 0.28,
     },
   },
 };
@@ -60,7 +60,7 @@ const socialContainerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.05,
-      delayChildren: 0.45,
+      delayChildren: 0.48,
     },
   },
 };
@@ -77,44 +77,60 @@ const socialItemVariants = {
   },
 };
 
+function useCyclingTypewriter(phrases, prefersReduced) {
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const currentPhrase = phrases[phraseIndex] ?? '';
+
+  useEffect(() => {
+    if (prefersReduced || phrases.length === 0) {
+      return undefined;
+    }
+
+    let timeoutId;
+
+    if (!isDeleting && charCount < currentPhrase.length) {
+      timeoutId = setTimeout(() => {
+        setCharCount((prev) => prev + 1);
+      }, 52);
+    } else if (!isDeleting && charCount === currentPhrase.length) {
+      timeoutId = setTimeout(() => {
+        setIsDeleting(true);
+      }, 1850);
+    } else if (isDeleting && charCount > 0) {
+      timeoutId = setTimeout(() => {
+        setCharCount((prev) => prev - 1);
+      }, 30);
+    } else if (isDeleting && charCount === 0) {
+      timeoutId = setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }, 280);
+    }
+
+    return () => clearTimeout(timeoutId);
+  }, [charCount, currentPhrase.length, isDeleting, phrases.length, prefersReduced]);
+
+  if (prefersReduced) {
+    return { text: phrases[0] ?? '', isPaused: false };
+  }
+
+  return {
+    text: currentPhrase.slice(0, charCount),
+    isPaused: !isDeleting && charCount === currentPhrase.length,
+  };
+}
+
 export default function Home() {
   const prefersReduced = useReducedMotion();
-  const fullRole = profile.role;
-  const [typedCount, setTypedCount] = useState(
-    prefersReduced ? fullRole.length : 0
-  );
+  const roles = profile.roles?.length ? profile.roles : [profile.role];
+  const { text: typedRole, isPaused } = useCyclingTypewriter(roles, prefersReduced);
 
   useEffect(() => {
     document.title = `${profile.name} — ${profile.role}`;
   }, []);
-
-  useEffect(() => {
-    if (prefersReduced) {
-      setTypedCount(fullRole.length);
-      return undefined;
-    }
-
-    setTypedCount(0);
-    let intervalId;
-    const startTimer = setTimeout(() => {
-      intervalId = setInterval(() => {
-        setTypedCount((prev) => {
-          if (prev >= fullRole.length) {
-            clearInterval(intervalId);
-            return prev;
-          }
-          return prev + 1;
-        });
-      }, 34);
-    }, 240);
-
-    return () => {
-      clearTimeout(startTimer);
-      if (intervalId) clearInterval(intervalId);
-    };
-  }, [fullRole, prefersReduced]);
-
-  const isTypingDone = typedCount >= fullRole.length;
 
   return (
     <div className="flex flex-1 flex-col items-center px-5 py-6 sm:px-8">
@@ -127,43 +143,56 @@ export default function Home() {
         aria-labelledby="hero-name"
         className="mx-auto flex w-full max-w-2xl flex-col items-center text-center"
       >
-        <motion.h1
-          id="hero-name"
-          variants={fadeUpVariants}
-          className="font-serif text-5xl tracking-tight text-[var(--text-primary)] sm:text-7xl md:text-[5rem] md:leading-[1.02]"
-        >
-          {profile.name}
-        </motion.h1>
+        {/* Cluster 1: Identity */}
+        <div className="flex flex-col items-center">
+          <motion.h1
+            id="hero-name"
+            variants={fadeUpVariants}
+            className="font-serif text-5xl tracking-tight text-[var(--text-primary)] sm:text-7xl md:text-[4.75rem] md:leading-[1.02]"
+          >
+            {profile.name}
+          </motion.h1>
 
-        <motion.p
-          variants={fadeUpVariants}
-          aria-label={fullRole}
-          className="mt-3 min-h-[1.75rem] text-base font-light tracking-wide text-[var(--text-secondary)] sm:text-lg"
-        >
-          <span aria-hidden="true">
-            {fullRole.slice(0, typedCount)}
-            {!prefersReduced && (
-              <motion.span
-                animate={
-                  isTypingDone
-                    ? { opacity: [1, 0, 1, 0] }
-                    : { opacity: [1, 0.25, 1] }
-                }
-                transition={
-                  isTypingDone
-                    ? { duration: 1.6, times: [0, 0.35, 0.7, 1], ease: 'easeOut' }
-                    : { duration: 0.75, repeat: Infinity }
-                }
-                className="ml-0.5 inline-block h-[1em] w-[1.5px] translate-y-[2px] bg-[var(--accent)] align-baseline"
-              />
-            )}
-          </span>
-        </motion.p>
+          <motion.p
+            variants={fadeUpVariants}
+            aria-label={roles[0]}
+            className="mt-2 font-mono text-xs leading-5 tracking-wider text-[var(--accent)] sm:text-sm sm:leading-5"
+          >
+            <span aria-hidden="true">
+              {'\u200B'}
+              {typedRole}
+              {!prefersReduced && (
+                <motion.span
+                  animate={{ opacity: isPaused ? [1, 0, 1] : 1 }}
+                  transition={
+                    isPaused
+                      ? { duration: 0.9, repeat: Infinity, ease: 'easeInOut' }
+                      : { duration: 0.1 }
+                  }
+                  className="ml-0.5 inline-block h-[1.05em] w-[1.5px] translate-y-[2px] bg-[var(--accent)] align-baseline"
+                />
+              )}
+            </span>
+          </motion.p>
+        </div>
 
+        {/* Cluster 2: Bio */}
+        {profile.intro?.length > 0 && (
+          <motion.div
+            variants={fadeUpVariants}
+            className="mt-6 max-w-lg space-y-2 text-sm leading-relaxed font-light text-[var(--text-secondary)] sm:text-[15px]"
+          >
+            {profile.intro.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </motion.div>
+        )}
+
+        {/* Cluster 3: Tech Stack & Links */}
         <motion.ul
           variants={badgeContainerVariants}
           aria-label="Core technologies"
-          className="mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-2 sm:mt-9 sm:gap-2.5"
+          className="mt-7 flex max-w-2xl flex-wrap items-center justify-center gap-2 sm:gap-2.5"
         >
           {techStack.map((tech) => (
             <TechBadge
@@ -175,7 +204,7 @@ export default function Home() {
           ))}
         </motion.ul>
 
-        <div className="mt-8 sm:mt-9">
+        <div className="mt-6">
           <SocialLinks
             items={socials}
             containerVariants={socialContainerVariants}
@@ -197,4 +226,3 @@ export default function Home() {
     </div>
   );
 }
-
